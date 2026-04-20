@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borówki Trzebiechów</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Favicon + meta kolor -->
+<link rel="icon" type="image/png" href="borowki.png">
+<meta name="theme-color" content="#a6ea47">
+
+<style>
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #020617;
+  color: #ffffff;
+}
+
+/* zielony kolor akcentów */
+:root {
+  --main-green: #a6ea47;
+}
+
+/* Szklany efekt */
+.glass {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* HERO tło */
+.hero-bg {
+  background-image: url('./plantacja.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.overlay {
+  background: linear-gradient(
+    rgba(10,35,15,0.4),
+    rgba(2,6,23,0.9)
+  );
+}
+
+/* płynne przejście między sekcjami */
+.hero-fade {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, rgba(2,6,23,0) 0%, #020617 100%);
+}
+
+/* Przycisk */
+.btn {
+  background-color: var(--main-green);
+  color: #111;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(166,234,71,0.4);
+}
+
+/* Linki w menu */
+nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: var(--main-green);
+  transition: width 0.3s ease;
+}
+nav a:hover {
+  color: var(--main-green);
+}
+nav a:hover::after {
+  width: 100%;
+}
+
+/* Obrót obrazu */
+.img-hover {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.img-hover:hover {
+  transform: scale(1.07);
+  opacity: 0.9;
+}
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 20px;
+}
+
+/* Efekt cienia */
+.floating {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Separator sekcji */
+.separator {
+  display: flex;
+  justify-content: center;
+  margin: 5rem 0;
+}
+.separator div {
+  height: 3px;
+  width: 80px;
+  background-color: var(--main-green);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+/* Galeria – podpis na hover */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: rgba(0,0,0,0.45);
+  padding: 3px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+<!-- Lightbox -->
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lightbox-img">
+</div>
+
+<!-- Dane kontaktowe -->
+<div class="fixed left-6 top-24 z-50 hidden md:flex glass px-6 py-3 rounded-xl floating">
+  <div class="flex items-center gap-6 text-sm uppercase">
+    <a href="tel:668126158" class="font-bold hover:text-lime-300">tel: 668 126 158</a>
+    <span class="text-lime-300">|</span>
+    <span>info@borowki-trzebiechow.pl</span>
+  </div>
+</div>
+
+<!-- Nawigacja -->
+<nav class="fixed top-0 w-full z-40 glass px-8 py-4 flex justify-between items-center transition-colors duration-500">
+  <div class="font-semibold text-lg tracking-tight">
+    BORÓWKI <span class="text-lime-300">TRZEBIECHÓW</span>
+  </div>
+  <div class="space-x-4 md:space-x-6 text-sm uppercase">
+    <a href="#home">Home</a>
+    <a href="#plantacja">Plantacja</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center justify-center text-center">
+  <div class="absolute inset-0 hero-bg"></div>
+  <div class="absolute inset-0 overlay"></div>
+
+  <div class="relative z-10 px-4 max-w-3xl" data-aos="fade-up" data-aos-duration="1200">
+    <h1 class="text-6xl md:text-8xl font-extrabold mb-6 drop-shadow-2xl text-white">
+      BORÓWKI <span class="text-lime-300">TRZEBIECHÓW</span>
+    </h1>
+    <p class="text-lg md:text-2xl text-green-100/80 mb-8">
+      Rodzinna plantacja w sercu natury
+    </p>
+    <a href="#plantacja" class="btn px-10 py-4 rounded-full inline-block text-lg">Poznaj nasze owoce</a>
+  </div>
+
+  <div class="hero-fade"></div>
+</section>
+
+<!-- PLANTACJA -->
+<section id="plantacja" class="py-24 px-6 max-w-7xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-12 items-start">
+
+    <div data-aos="fade-right" data-aos-duration="1000">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 italic text-lime-300">Naturalnie i z pasją</h2>
+
+      <div class="space-y-5 leading-relaxed text-gray-200 text-lg">
+        <p>Witamy na stronie <span class="font-semibold text-lime-300">Borówki Trzebiechów</span>. Jesteśmy rodzinnym gospodarstwem sadowniczym położonym wśród lasów i łąk – z dala od miejskiego zgiełku. To właśnie tutaj powstało idealne miejsce dla naszej plantacji borówki amerykańskiej.</p>
+        <p>Specjalizujemy się w uprawie ośmiu odmian borówki. Owoce różnią się smakiem, kolorem i czasem dojrzewania, dzięki czemu świeże borówki dostępne są od końca czerwca aż do końca września.</p>
+        <p>Nasze borówki pakujemy w pojemniki 125 g, 250 g, 500 g oraz w drewniane łubianki 1 kg. Przygotowujemy także indywidualne opakowania według potrzeb klientów – zarówno detalicznych, jak i hurtowych (sklepy, piekarnie, lodziarnie, producenci soków).</p>
+        <p>Plantacja istnieje od <strong class="text-lime-300">2011 roku</strong> i zajmuje obecnie <strong class="text-lime-300">7 hektarów</strong>. Nasze owoce zdobyły zaufanie odbiorców w kraju i za granicą.</p>
+        <p><strong class="text-lime-300">Dlaczego warto?</strong> Borówki są źródłem witamin A, C, E, PP oraz minerałów takich jak magnez, cynk i selen. Poprawiają wzrok, obniżają cholesterol, działają przeciwzapalnie i odmładzają organizm. W chłodzie zachowują świeżość 2 tygodnie, a zamrożone nawet 2 lata.</p>
+      </div>
+    </div>
+
+    <div class="grid gap-6" data-aos="fade-left" data-aos-duration="1000">
+      <img src="b2.jpg" onclick="openImg(this)" class="h-[300px] object-cover rounded-3xl img-hover w-full">
+      <img src="b8.jpg" onclick="openImg(this)" class="h-[300px] object-cover rounded-3xl img-hover w-full">
+    </div>
+  </div>
+</section>
+
+<div class="separator"><div></div></div>
+
+<!-- GALERIA -->
+<section id="galeria" class="py-24 px-6 max-w-7xl mx-auto">
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-lime-300">Galeria</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div class="gallery-item"><img src="b1.jpg" data-label="Świeże owoce" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b2.jpg" data-label="Domowy dżem" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b3.jpg" data-label="Zbiory na słońcu" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b4.jpg" data-label="Nasze krzewy" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b5.jpg" data-label="Packshoty owoców" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b6.jpg" data-label="Kwiaty borówki" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b7.jpg" data-label="Zbiory 2024" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+    <div class="gallery-item"><img src="b8.jpg" data-label="Wypieki z borówkami" onclick="openImg(this)" class="rounded-2xl img-hover w-full h-60 object-cover shadow-lg"></div>
+  </div>
+</section>
+
+<div class="separator"><div></div></div>
+
+<!-- KONTAKT -->
+<footer id="kontakt" class="py-20 glass mt-10">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center mb-12">
+      <p class="text-lg text-gray-300 mb-5">Zamów świeże borówki prosto z naszej plantacji</p>
+      <a href="tel:668126158" class="btn px-10 py-3 rounded-full inline-block">Zadzwoń teraz</a>
+    </div>
+
+    <h2 class="text-3xl font-bold mb-10 text-center text-lime-300">Kontakt i Lokalizacja</h2>
+
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="space-y-6">
+        <div class="glass p-6 rounded-2xl floating">
+          <p class="text-lime-300 text-xs uppercase">Adres</p>
+          <p class="text-lg font-bold">Trzebiechów 9, 66-614 Maszewo</p>
+          <a href="https://www.google.com/maps?q=Trzebiechów+9+66-614+Maszewo" target="_blank" class="text-lime-300 underline mt-2 inline-block">Nawiguj →</a>
+        </div>
+        <div class="glass p-6 rounded-2xl floating flex justify-between items-center">
+          <div>
+            <p class="text-lime-300 text-xs uppercase">Telefon</p>
+            <p class="text-xl font-bold">668 126 158</p>
+          </div>
+          <div>
+            <p class="text-lime-300 text-xs uppercase">Email</p>
+            <p class="text-sm italic">info@borowki-trzebiechow.pl</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl overflow-hidden h-[350px]">
+        <iframe src="https://maps.google.com/maps?q=Trzebiechów%209%2066-614%20Maszewo&output=embed"
+          width="100%" height="100%"></iframe>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ once: true });
+
+function openImg(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = img.src;
+}
+
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector("nav");
+  if (window.scrollY > 50) {
+    nav.classList.add("bg-black/80");
+  } else {
+    nav.classList.remove("bg-black/80");
+  }
+});
+</script>
+</body>
+</html>
